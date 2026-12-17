@@ -1,6 +1,6 @@
 # MatGNN：晶体图神经网络预测声子性质
 
-用 PyTorch Geometric 做晶体图神经网络，预测材料最高声子频率。数据来自 MatBench 的 `matbench_phonons`，目标列是 `last phdos peak`（cm⁻¹）。
+用 PyTorch Geometric 做晶体图神经网络，预测材料最后一个声子态密度峰位。数据来自 MatBench 的 `matbench_phonons`，目标列是 `last phdos peak`（cm⁻¹）。
 
 ## 数据
 
