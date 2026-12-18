@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from matgnn.data import build_graph
-from matgnn.model import CrystalGNN
+from matgnn.model import CrystalGNN, CrystalTransformer
 
 
 def test_graph_features():
@@ -37,6 +37,20 @@ def test_model_forward():
     graph = build_graph(structure, 1.5)
     graph.batch = torch.zeros(graph.num_nodes, dtype=torch.long)
     model = CrystalGNN()
+    output = model(graph)
+    assert output.shape == (1,)
+    assert np.isfinite(output.item())
+
+
+def test_transformer_forward():
+    structure = Structure(
+        Lattice.cubic(5.64),
+        ["Na", "Cl"],
+        [[0, 0, 0], [0.5, 0.5, 0.5]],
+    )
+    graph = build_graph(structure, 1.5)
+    graph.batch = torch.zeros(graph.num_nodes, dtype=torch.long)
+    model = CrystalTransformer()
     output = model(graph)
     assert output.shape == (1,)
     assert np.isfinite(output.item())

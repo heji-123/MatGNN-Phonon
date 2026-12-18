@@ -1,0 +1,34 @@
+{
+  "dataset": "MatBench matbench_phonons",
+  "target": "last phonon DOS peak",
+  "n_samples": 1265,
+  "cv": "5-fold fixed split, split_seed=42",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 12,
+  "models": {
+    "cgcnn": {
+      "mean_mae": 108.39341328938802,
+      "std_mae": 14.662988079171294,
+      "mean_r2": 0.8550047397613525,
+      "std_r2": 0.03298057835870081,
+      "ensemble_mae": 88.69388973150642,
+      "ensemble_r2": 0.8867610054549069,
+      "coverage_95": 0.8490118577075099,
+      "mean_std_prediction": 81.61972896633668
+    },
+    "transformer": {
+      "mean_mae": 80.63081766764323,
+      "std_mae": 8.1837438048477,
+      "mean_r2": 0.9133906324704488,
+      "std_r2": 0.02780024893304206,
+      "ensemble_mae": 73.71789326221732,
+      "ensemble_r2": 0.927759731205922,
+      "coverage_95": 0.6553359683794466,
+      "mean_std_prediction": 44.56977350273647
+    }
+  }
+}
